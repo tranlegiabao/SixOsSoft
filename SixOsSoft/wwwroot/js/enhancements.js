@@ -96,4 +96,34 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // 4. Footer Newsletter Subscription
+    var newsletterForm = document.getElementById('newsletterForm');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var emailInput = document.getElementById('newsletter-email');
+            var feedback = document.getElementById('newsletter-feedback');
+            if (!emailInput || !feedback) return;
+
+            try {
+                var res = await fetch('/api/ban-tin/dang-ky', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: emailInput.value.trim() })
+                });
+                var data = await res.json();
+                feedback.style.display = 'block';
+                feedback.style.color = data.success ? '#d1fae5' : '#fecaca';
+                feedback.textContent = data.message || 'Đã xử lý.';
+                if (data.success) {
+                    emailInput.value = '';
+                }
+            } catch (err) {
+                feedback.style.display = 'block';
+                feedback.style.color = '#fecaca';
+                feedback.textContent = 'Không thể kết nối máy chủ. Vui lòng thử lại.';
+            }
+        });
+    }
+
 });

@@ -1,0 +1,99 @@
+@model List<LienHe>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý Liên hệ & Bản tin";
+    ViewData["AdminMenu"] = "LienHe";
+    var banTins = ViewBag.BanTins as List<DangKyBanTin> ?? new List<DangKyBanTin>();
+}
+
+<h2 class="fw-bold mb-4" style="color: #004d40;">Danh sách Liên hệ &amp; Góp ý Khách hàng</h2>
+
+<div class="card p-3 mb-4">
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Họ tên</th>
+                        <th>SĐT / Email</th>
+                        <th>Nội dung</th>
+                        <th>Ngày gửi</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.HoTen</td>
+                            <td>
+                                <div>@item.SoDienThoai</div>
+                                @if (!string.IsNullOrWhiteSpace(item.Email))
+                                {
+                                    <div class="small text-muted">@item.Email</div>
+                                }
+                            </td>
+                            <td style="max-width: 320px;">@item.NoiDung</td>
+                            <td class="small text-muted">@item.NgayGui.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                <span class="badge @(item.DaXuLy ? "bg-success" : "bg-warning text-dark")">
+                                    @(item.DaXuLy ? "Đã xử lý" : "Chờ xử lý")
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <form action="/admin/lien-he/trang-thai/@item.Id" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm @(item.DaXuLy ? "btn-outline-secondary" : "btn-outline-success")">
+                                        @(item.DaXuLy ? "Đánh dấu chưa xử lý" : "Đánh dấu đã xử lý")
+                                    </button>
+                                </form>
+                                <form action="/admin/lien-he/xoa/@item.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa liên hệ này?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted mb-0 p-2">Chưa có liên hệ nào.</p>
+    }
+</div>
+
+<h4 class="fw-bold mb-3" style="color: #004d40;">Email Đăng ký Bản tin (@banTins.Count)</h4>
+<div class="card p-3">
+    @if (banTins.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Email</th>
+                        <th>Ngày đăng ký</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var bt in banTins)
+                    {
+                        <tr>
+                            <td>@bt.Email</td>
+                            <td class="small text-muted">@bt.NgayDangKy.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td><span class="badge @(bt.TrangThai ? "bg-success" : "bg-secondary")">@(bt.TrangThai ? "Hoạt động" : "Ngưng")</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted mb-0 p-2">Chưa có email đăng ký nhận bản tin.</p>
+    }
+</div>

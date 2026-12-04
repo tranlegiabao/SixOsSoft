@@ -1,0 +1,53 @@
+@model List<BacSi>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý Bác sĩ";
+    ViewData["AdminMenu"] = "BacSi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0" style="color: #004d40;">Quản lý Đội ngũ Bác sĩ &amp; Nhân sự</h2>
+    <a href="/admin/bac-si/tao-moi" class="btn btn-success">+ Thêm bác sĩ</a>
+</div>
+
+<div class="card p-3">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>STT</th>
+                    <th>Ảnh</th>
+                    <th>Họ tên</th>
+                    <th>Chức danh</th>
+                    <th>Khoa/Phòng</th>
+                    <th>Số CCHN</th>
+                    <th>Hiển thị</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ThuTu</td>
+                        <td><img src="@item.HinhAnh" alt="@item.HoTen" style="width:42px;height:42px;object-fit:cover;border-radius:6px;"></td>
+                        <td class="fw-semibold">@item.HoTen</td>
+                        <td>@item.ChucDanh</td>
+                        <td>@item.KhoaPhong</td>
+                        <td>@(string.IsNullOrWhiteSpace(item.SoCCHN) ? "Đang cập nhật" : item.SoCCHN)</td>
+                        <td>
+                            <span class="badge @(item.HienThi ? "bg-success" : "bg-secondary")">@(item.HienThi ? "Hiển thị" : "Ẩn")</span>
+                        </td>
+                        <td class="text-end">
+                            <a href="/admin/bac-si/sua/@item.Id" class="btn btn-sm btn-outline-primary">Sửa</a>
+                            <form action="/admin/bac-si/xoa/@item.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa bác sĩ này?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

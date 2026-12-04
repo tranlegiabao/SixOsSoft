@@ -1,0 +1,54 @@
+@model DichVu
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = Model.Id == 0 ? "Thêm dịch vụ" : "Sửa dịch vụ";
+    ViewData["AdminMenu"] = "DichVu";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0" style="color: #004d40;">@ViewData["Title"]</h2>
+    <a href="/admin/dich-vu" class="btn btn-outline-secondary">Quay lại</a>
+</div>
+
+<div class="card p-4">
+    <form action="/admin/dich-vu/luu" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="TenDichVu" class="form-label fw-semibold"></label>
+                <input asp-for="TenDichVu" class="form-control" required />
+                <span asp-validation-for="TenDichVu" class="text-danger small"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="GiaThamKhao" class="form-label fw-semibold"></label>
+                <input asp-for="GiaThamKhao" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="ThuTu" class="form-label fw-semibold"></label>
+                <input asp-for="ThuTu" type="number" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="HinhAnh" class="form-label fw-semibold"></label>
+                <input asp-for="HinhAnh" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="IconAnh" class="form-label fw-semibold"></label>
+                <input asp-for="IconAnh" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="MoTa" class="form-label fw-semibold"></label>
+                <textarea asp-for="MoTa" rows="3" class="form-control"></textarea>
+            </div>
+            <div class="col-12">
+                <div class="form-check">
+                    <input asp-for="HienThi" class="form-check-input" />
+                    <label asp-for="HienThi" class="form-check-label fw-semibold"></label>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success px-4">Lưu dịch vụ</button>
+        </div>
+    </form>
+</div>

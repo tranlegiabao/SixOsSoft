@@ -248,6 +248,31 @@
                                         <a href="/lien-he" class="@(isLienHe ? "active" : "")">Liên hệ</a>
                                     </div>
                                 </li>
+                                <li style="margin-left: 8px; display: flex; align-items: center; gap: 6px;">
+                                    @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
+                                    {
+                                        <a href="/admin"
+                                           style="background-color: #007673; color: #ffffff !important; padding: 7px 14px; border-radius: 50px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 8px rgba(0,118,115,0.25);">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                                            <span>Quản trị</span>
+                                        </a>
+                                        <form action="/admin/dang-xuat" method="post" style="margin: 0;">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit"
+                                                    style="background-color: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 50px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer;">
+                                                Đăng xuất
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <a href="/admin/dang-nhap"
+                                           style="background-color: #007673; color: #ffffff !important; padding: 7px 16px; border-radius: 50px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(0,118,115,0.25);">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                                            <span>Đăng nhập</span>
+                                        </a>
+                                    }
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -297,6 +322,24 @@
             <li class="nav-item">
                 <a class="nav-link @(isLienHe ? "active" : "")" href="/lien-he">Liên hệ</a>
             </li>
+            @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
+            {
+                <li class="nav-item">
+                    <a class="nav-link fw-bold text-success" href="/admin">Quản trị nội dung</a>
+                </li>
+                <li class="nav-item">
+                    <form action="/admin/dang-xuat" method="post" class="m-0">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="nav-link btn btn-link text-danger fw-semibold p-0">Đăng xuất</button>
+                    </form>
+                </li>
+            }
+            else
+            {
+                <li class="nav-item">
+                    <a class="nav-link fw-bold" style="color: #007673;" href="/admin/dang-nhap">Đăng nhập Admin</a>
+                </li>
+            }
         </ul>
         <div style="background-color: white; height: 4px;"></div>
 
@@ -398,7 +441,7 @@
                     <section b-nqtmdgto13 class="col-lg-4 col-md-6" aria-labelledby="newsletter-title">
                         <h4 b-nqtmdgto13 id="newsletter-title" class="footer-title">Đăng Ký Bản Tin</h4>
                         <p b-nqtmdgto13>Nhập email để nhận tin y khoa & khuyến mãi</p>
-                        <form class="newsletter-form">
+                        <form class="newsletter-form" id="newsletterForm">
                             <label b-nqtmdgto13 for="newsletter-email" class="visually-hidden">Email</label>
                             <div b-nqtmdgto13 class="input-group">
                                 <input b-nqtmdgto13 type="email"
@@ -410,6 +453,7 @@
                                     Đăng ký
                                 </button>
                             </div>
+                            <div id="newsletter-feedback" class="small mt-2" style="display:none;"></div>
                         </form>
 
                         <!-- Social Profiles -->
@@ -440,6 +484,8 @@
                             <a b-nqtmdgto13 href="#" class="text-white">
                               SixOsSoft.com
                             </a>
+                            &nbsp;|&nbsp;
+                            <a href="/admin" class="text-white text-decoration-underline">Quản trị</a>
                         </p>
                     </div>
                 </div>

@@ -1,0 +1,154 @@
+@model TrangChu
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý Nội dung Trang chủ";
+    ViewData["AdminMenu"] = "TrangChu";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0" style="color: #004d40;">Quản lý Nội dung Trang chủ</h2>
+    <a href="/" target="_blank" class="btn btn-outline-success">Xem Trang chủ</a>
+</div>
+
+<div class="card p-4">
+    <form action="/admin/trang-chu" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+
+        <h5 class="fw-bold text-success mb-3">1. Phần Banner Hero &amp; Điểm nổi bật</h5>
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <label asp-for="TieuDeChinh" class="form-label fw-semibold"></label>
+                <input asp-for="TieuDeChinh" class="form-control" required />
+            </div>
+            <div class="col-md-8">
+                <label asp-for="Hotline" class="form-label fw-semibold"></label>
+                <input asp-for="Hotline" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="MoTaHero" class="form-label fw-semibold"></label>
+                <textarea asp-for="MoTaHero" rows="3" class="form-control" required></textarea>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DiemNoiBat1" class="form-label fw-semibold"></label>
+                <textarea asp-for="DiemNoiBat1" rows="2" class="form-control"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DiemNoiBat2" class="form-label fw-semibold"></label>
+                <textarea asp-for="DiemNoiBat2" rows="2" class="form-control"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DiemNoiBat3" class="form-label fw-semibold"></label>
+                <textarea asp-for="DiemNoiBat3" rows="2" class="form-control"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DiemNoiBat4" class="form-label fw-semibold"></label>
+                <textarea asp-for="DiemNoiBat4" rows="2" class="form-control"></textarea>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Slide1Anh" class="form-label fw-semibold"></label>
+                <input asp-for="Slide1Anh" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Slide2Anh" class="form-label fw-semibold"></label>
+                <input asp-for="Slide2Anh" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Slide3Anh" class="form-label fw-semibold"></label>
+                <input asp-for="Slide3Anh" class="form-control" />
+            </div>
+        </div>
+
+        <hr />
+        <h5 class="fw-bold text-success mb-3">2. Phần Giới thiệu ngắn &amp; Giá trị</h5>
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <label asp-for="TieuDeVeChungToi" class="form-label fw-semibold"></label>
+                <input asp-for="TieuDeVeChungToi" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="KhauHieu" class="form-label fw-semibold"></label>
+                <input asp-for="KhauHieu" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="NoiDungVeChungToi" class="form-label fw-semibold"></label>
+                <textarea asp-for="NoiDungVeChungToi" rows="3" class="form-control" required></textarea>
+            </div>
+            <div class="col-12">
+                <label asp-for="AnhVeChungToi" class="form-label fw-semibold"></label>
+                <input asp-for="AnhVeChungToi" class="form-control" />
+            </div>
+        </div>
+
+        <hr />
+        <h5 class="fw-bold text-success mb-3">3. Tại sao chọn chúng tôi</h5>
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <label asp-for="TieuDeTaiSaoChon" class="form-label fw-semibold"></label>
+                <input asp-for="TieuDeTaiSaoChon" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="MoTaTaiSaoChon" class="form-label fw-semibold"></label>
+                <input asp-for="MoTaTaiSaoChon" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="LyDo1" class="form-label fw-semibold"></label>
+                <input asp-for="LyDo1" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="LyDo2" class="form-label fw-semibold"></label>
+                <input asp-for="LyDo2" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="LyDo3" class="form-label fw-semibold"></label>
+                <input asp-for="LyDo3" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="LyDo4" class="form-label fw-semibold"></label>
+                <input asp-for="LyDo4" class="form-control" />
+            </div>
+        </div>
+
+        <hr />
+        <h5 class="fw-bold text-success mb-3">4. Trang thiết bị hiện đại</h5>
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <label asp-for="ThietBi1Ten" class="form-label fw-semibold"></label>
+                <input asp-for="ThietBi1Ten" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ThietBi1Anh" class="form-label fw-semibold"></label>
+                <input asp-for="ThietBi1Anh" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ThietBi2Ten" class="form-label fw-semibold"></label>
+                <input asp-for="ThietBi2Ten" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ThietBi2Anh" class="form-label fw-semibold"></label>
+                <input asp-for="ThietBi2Anh" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ThietBi3Ten" class="form-label fw-semibold"></label>
+                <input asp-for="ThietBi3Ten" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ThietBi3Anh" class="form-label fw-semibold"></label>
+                <input asp-for="ThietBi3Anh" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ThietBi4Ten" class="form-label fw-semibold"></label>
+                <input asp-for="ThietBi4Ten" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ThietBi4Anh" class="form-label fw-semibold"></label>
+                <input asp-for="ThietBi4Anh" class="form-control" />
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center">
+            <span class="text-muted small">Cập nhật gần nhất: @Model.NgayCapNhat.ToString("dd/MM/yyyy HH:mm")</span>
+            <button type="submit" class="btn btn-success px-4">Lưu thay đổi Trang chủ</button>
+        </div>
+    </form>
+</div>

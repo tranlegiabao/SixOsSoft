@@ -1,0 +1,103 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập Quản trị - Cơ Sở MINDLAB BẾN TRE</title>
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #007673 0%, #004d40 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            padding: 16px;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+            padding: 36px 32px;
+        }
+        .btn-mindlab {
+            background-color: #007673;
+            border-color: #007673;
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 10px 16px;
+        }
+        .btn-mindlab:hover {
+            background-color: #005a58;
+            border-color: #005a58;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="text-center mb-4">
+            <a href="/">
+                <img src="/images/logo/logo-mindlab-bentre.png" alt="MINDLAB BẾN TRE" style="max-height: 56px;" class="mb-3">
+            </a>
+            <h1 class="h4 fw-bold mb-1" style="color: #004d40;">Đăng Nhập Quản Trị</h1>
+            <p class="text-muted small mb-0">Hệ thống quản lý nội dung Cơ Sở MINDLAB BẾN TRE</p>
+        </div>
+
+        @if (TempData["LoginSuccess"] != null)
+        {
+            <div class="alert alert-success py-2 small rounded-3">
+                @TempData["LoginSuccess"]
+            </div>
+        }
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger py-2 small rounded-3">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form action="/admin/dang-nhap" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+
+            <div class="mb-3">
+                <label for="tenDangNhap" class="form-label fw-semibold">Tên đăng nhập</label>
+                <input type="text"
+                       id="tenDangNhap"
+                       name="tenDangNhap"
+                       value="@ViewBag.TenDangNhap"
+                       class="form-control form-control-lg"
+                       placeholder="Nhập tên đăng nhập"
+                       required
+                       autofocus />
+            </div>
+
+            <div class="mb-4">
+                <label for="matKhau" class="form-label fw-semibold">Mật khẩu</label>
+                <input type="password"
+                       id="matKhau"
+                       name="matKhau"
+                       class="form-control form-control-lg"
+                       placeholder="Nhập mật khẩu"
+                       required />
+            </div>
+
+            <button type="submit" class="btn btn-mindlab w-100 mb-3">
+                Đăng nhập
+            </button>
+        </form>
+
+        <div class="text-center small">
+            <a href="/" class="text-decoration-none text-secondary">&larr; Quay lại trang chủ</a>
+        </div>
+    </div>
+</body>
+</html>

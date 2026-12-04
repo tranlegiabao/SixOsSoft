@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Quản trị MINDLAB BẾN TRE</title>
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        body { background-color: #f4f7f6; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        .admin-sidebar { min-height: 100vh; background: linear-gradient(180deg, #007673 0%, #004d40 100%); color: #fff; }
+        .admin-sidebar a { color: rgba(255,255,255,0.88); text-decoration: none; padding: 10px 16px; display: block; border-radius: 8px; margin-bottom: 4px; font-weight: 500; }
+        .admin-sidebar a:hover, .admin-sidebar a.active { background: rgba(255,255,255,0.18); color: #fff; }
+        .card { border: none; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <aside class="col-md-3 col-lg-2 admin-sidebar p-3">
+                <div class="mb-4 text-center bg-white rounded-3 p-2">
+                    <a href="/" class="p-0 m-0 bg-transparent">
+                        <img src="/images/logo/logo-mindlab-bentre.png" alt="MINDLAB" class="img-fluid" style="max-height: 44px;">
+                    </a>
+                </div>
+                <div class="small text-uppercase text-white-50 fw-bold px-2 mb-2">Quản trị dữ liệu</div>
+                <nav>
+                    <a href="/admin" class="@(ViewData["AdminMenu"]?.ToString() == "Dashboard" ? "active" : "")">Tổng quan</a>
+                    <a href="/admin/trang-chu" class="@(ViewData["AdminMenu"]?.ToString() == "TrangChu" ? "active" : "")">Nội dung Trang chủ</a>
+                    <a href="/admin/gioi-thieu" class="@(ViewData["AdminMenu"]?.ToString() == "GioiThieu" ? "active" : "")">Nội dung Giới thiệu</a>
+                    <a href="/admin/bac-si" class="@(ViewData["AdminMenu"]?.ToString() == "BacSi" ? "active" : "")">Đội ngũ bác sĩ</a>
+                    <a href="/admin/chuyen-khoa" class="@(ViewData["AdminMenu"]?.ToString() == "ChuyenKhoa" ? "active" : "")">Chuyên khoa</a>
+                    <a href="/admin/dich-vu" class="@(ViewData["AdminMenu"]?.ToString() == "DichVu" ? "active" : "")">Dịch vụ</a>
+                    <a href="/admin/tin-tuc" class="@(ViewData["AdminMenu"]?.ToString() == "TinTuc" ? "active" : "")">Tin tức y khoa</a>
+                    <a href="/admin/lien-he" class="@(ViewData["AdminMenu"]?.ToString() == "LienHe" ? "active" : "")">Liên hệ &amp; Bản tin</a>
+                    <a href="/admin/tai-khoan" class="@(ViewData["AdminMenu"]?.ToString() == "TaiKhoan" ? "active" : "")">Tài khoản quản trị</a>
+                    <a href="/admin/doi-mat-khau" class="@(ViewData["AdminMenu"]?.ToString() == "DoiMatKhau" ? "active" : "")">Đổi mật khẩu</a>
+                </nav>
+                <hr class="border-light opacity-25 my-3" />
+                <div class="small text-white-50 px-2 mb-2">
+                    Xin chào: <strong class="text-white">@(User.FindFirst("HoTen")?.Value ?? User.Identity?.Name)</strong>
+                </div>
+                <a href="/" class="bg-white text-dark text-center fw-semibold mb-2">← Về trang chủ</a>
+                <form action="/admin/dang-xuat" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline-light btn-sm w-100 fw-semibold">Đăng xuất</button>
+                </form>
+            </aside>
+            <main class="col-md-9 col-lg-10 p-4">
+                @if (TempData["AdminMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @TempData["AdminMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

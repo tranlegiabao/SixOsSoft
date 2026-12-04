@@ -1,0 +1,70 @@
+@model TinTuc
+@{
+    ViewData["Title"] = $"{Model.TieuDe} - Cơ Sở MINDLAB BẾN TRE";
+    var related = ViewBag.RelatedPosts as List<TinTuc> ?? new List<TinTuc>();
+}
+
+<section class="breadcrumb-nav">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb m-0">
+                <li class="breadcrumb-item py-2"><a href="/">Trang chủ</a></li>
+                <li class="breadcrumb-item py-2"><a href="/tin-tuc">Tin tức</a></li>
+                <li class="breadcrumb-item active py-2" aria-current="page">@Model.TieuDe</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <article class="bg-white p-4 rounded-4 shadow-sm">
+                <span class="badge mb-2" style="background: #e6f4f3; color: #007673;">@Model.DanhMuc</span>
+                <h1 class="h2 fw-bold mb-3" style="color: #004d40;">@Model.TieuDe</h1>
+                <div class="text-muted small mb-4">
+                    Ngày đăng: @Model.NgayDang.ToString("dd/MM/yyyy HH:mm") &bull; @Model.LuotXem lượt xem
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.HinhAnh))
+                {
+                    <img src="@Model.HinhAnh" alt="@Model.TieuDe" class="img-fluid rounded-3 mb-4 w-100" style="max-height: 420px; object-fit: cover;">
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.TomTat))
+                {
+                    <p class="lead fw-semibold text-secondary mb-4">@Model.TomTat</p>
+                }
+                <div class="article-content" style="line-height: 1.8; font-size: 16px;">
+                    @Html.Raw(Model.NoiDung)
+                </div>
+                <div class="mt-4 pt-3 border-top">
+                    <a href="/tin-tuc" class="btn btn-outline-success">&larr; Quay lại danh sách tin tức</a>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="bg-white p-4 rounded-4 shadow-sm">
+                <h4 class="fw-bold mb-3" style="color: #007673;">Bài viết liên quan</h4>
+                @if (related.Any())
+                {
+                    @foreach (var item in related)
+                    {
+                        <div class="d-flex gap-3 mb-3 pb-3 border-bottom">
+                            <img src="@item.HinhAnh" alt="@item.TieuDe" style="width: 80px; height: 64px; object-fit: cover; border-radius: 8px;">
+                            <div>
+                                <a href="/chi-tiet-tin-tuc/@item.Slug" class="fw-semibold text-dark text-decoration-none d-block" style="font-size: 0.95rem;">
+                                    @item.TieuDe
+                                </a>
+                                <span class="small text-muted">@item.NgayDang.ToString("dd/MM/yyyy")</span>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted small mb-0">Không có bài viết liên quan.</p>
+                }
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,3 +1,4 @@
+@model TrangChuViewModel
 @{
     ViewData["Title"] = "Cơ Sở MINDLAB BẾN TRE - Trang chủ";
 }
@@ -14,13 +15,13 @@
 
                 <div class="carousel-inner">
                     <div class="carousel-item active" data-bs-interval="4000">
-                        <img src="/images/banner/hero-slide-1-tiep-don.jpg" class="d-block w-100" alt="Tiếp đón và tư vấn bệnh nhân tận tâm tại Cơ Sở MINDLAB Bến Tre">
+                        <img src="@Model.CauHinh.Slide1Anh" class="d-block w-100" alt="@Model.CauHinh.TieuDeChinh - Slide 1">
                     </div>
                     <div class="carousel-item" data-bs-interval="4000">
-                        <img src="/images/banner/hero-slide-2-kham-benh.jpg" class="d-block w-100" alt="Bác sĩ chuyên khoa giàu kinh nghiệm thăm khám tại Cơ Sở MINDLAB Bến Tre">
+                        <img src="@Model.CauHinh.Slide2Anh" class="d-block w-100" alt="@Model.CauHinh.TieuDeChinh - Slide 2">
                     </div>
                     <div class="carousel-item" data-bs-interval="4000">
-                        <img src="/images/banner/hero-slide-3-xet-nghiem.jpg" class="d-block w-100" alt="Xét nghiệm kỹ thuật cao nhanh chóng chuẩn xác tại Cơ Sở MINDLAB Bến Tre">
+                        <img src="@Model.CauHinh.Slide3Anh" class="d-block w-100" alt="@Model.CauHinh.TieuDeChinh - Slide 3">
                     </div>
                 </div>
 
@@ -32,39 +33,32 @@
         <div class="col-12 col-lg-5">
             <div class="about-us-title">
                 <h1 class="title hero-brand-title mt-1" style="font-size: 20px !important; font-weight: 800 !important; margin-bottom: 10px !important;">
-                    <span class="primary1" style="color: #007673;">MINDLAB</span> <span class="primary2" style="color: #c0392b;">BẾN TRE</span>
+                    <span class="primary1" style="color: #007673;">@Model.CauHinh.TieuDeChinh</span>
                 </h1>
             </div>
             <div class="hero-intro">
                 <p style="font-size: 15px; line-height: 1.7; color: #475569; margin-bottom: 16px;">
-                    <strong>Cơ Sở MINDLAB BẾN TRE (Phòng Khám &amp; Xét Nghiệm 224)</strong> tự hào là điểm tựa chăm sóc sức khỏe tin cậy của người dân Bến Tre. Với phương châm <em>“Vì sức khỏe cộng đồng – Tận tâm – Chuẩn xác – Hiệu quả”</em>, chúng tôi không ngừng nâng cao chất lượng dịch vụ y tế toàn diện với mức chi phí minh bạch, hợp lý nhất.
+                    @Model.CauHinh.MoTaHero
                 </p>
 
                 <div class="hero-info-list">
-                    <div class="hero-info-item">
-                        <span class="hero-info-bullet"></span>
-                        <div class="hero-info-text">
-                            <strong>Đội ngũ bác sĩ chuyên môn cao:</strong> Các bác sĩ giàu kinh nghiệm, từng công tác tại các bệnh viện lớn, đào tạo chuyên sâu chính quy từ các trường Đại học Y Dược uy tín hàng đầu.
+                    @foreach (var diem in new[] { Model.CauHinh.DiemNoiBat1, Model.CauHinh.DiemNoiBat2, Model.CauHinh.DiemNoiBat3, Model.CauHinh.DiemNoiBat4 }.Where(x => !string.IsNullOrWhiteSpace(x)))
+                    {
+                        var idx = diem.IndexOf(':');
+                        <div class="hero-info-item">
+                            <span class="hero-info-bullet"></span>
+                            <div class="hero-info-text">
+                                @if (idx > 0)
+                                {
+                                    <strong>@diem.Substring(0, idx + 1)</strong>@diem.Substring(idx + 1)
+                                }
+                                else
+                                {
+                                    @diem
+                                }
+                            </div>
                         </div>
-                    </div>
-                    <div class="hero-info-item">
-                        <span class="hero-info-bullet"></span>
-                        <div class="hero-info-text">
-                            <strong>Xét nghiệm kỹ thuật cao &amp; Tầm soát toàn diện:</strong> Hệ thống máy xét nghiệm sinh hóa, miễn dịch, huyết học tự động hiện đại, hỗ trợ tầm soát bệnh lý, cho kết quả nhanh chóng và chuẩn xác tuyệt đối.
-                        </div>
-                    </div>
-                    <div class="hero-info-item">
-                        <span class="hero-info-bullet"></span>
-                        <div class="hero-info-text">
-                            <strong>Nhà thuốc đạt chuẩn GPP:</strong> Cung ứng đầy đủ các loại thuốc chất lượng cao, nguồn gốc rõ ràng, giá niêm yết công khai, có dược sĩ tư vấn sử dụng thuốc an toàn, đúng phác đồ.
-                        </div>
-                    </div>
-                    <div class="hero-info-item">
-                        <span class="hero-info-bullet"></span>
-                        <div class="hero-info-text">
-                            <strong>Dịch vụ tận tâm – Thủ tục nhanh gọn:</strong> Quy trình tiếp đón ân cần, không gian sạch sẽ thoáng mát, phục vụ từ 08:00 – 17:00 (Thứ 2 – Thứ 7, Chủ Nhật và ngày Lễ nghỉ).
-                        </div>
-                    </div>
+                    }
                 </div>
 
                 <div class="hero-cta-group d-flex flex-wrap gap-3 mt-4">
@@ -91,17 +85,17 @@
                  
 
                     <h2 class="title">
-                        Dẫn Đầu Dịch Vụ Chăm Sóc Sức Khỏe
+                        @Model.CauHinh.TieuDeVeChungToi
                     </h2>
           
                 </div>
                 <!-- Text -->
 
                 <p class="about-us-text">
-                    <strong>MINDLAB BẾN TRE</strong>
-                    Với phương châm hoạt động vì sức khỏe cộng đồng, đem lại dịch vụ tốt nhất cho quý khách hàng với mức chi phí hợp lý nhất, Cơ Sở MINDLAB Bến Tre luôn không ngừng phấn đấu và cải thiện chất lượng dịch vụ từng ngày. Sức khỏe, sự yên tâm và hài lòng của khách hàng là thước đo chính xác nhất cho chất lượng của Cơ Sở MINDLAB BẾN TRE.
+                    <strong>@Model.CauHinh.TieuDeChinh</strong>
+                    @Model.CauHinh.NoiDungVeChungToi
                     <br>
-                    <strong>THẦY THUỐC CỦA MỌI NHÀ.</strong>
+                    <strong>@Model.CauHinh.KhauHieu</strong>
                 </p>
 
                 <!-- 4 Core Values with interactive hover & larger presentation -->
@@ -136,7 +130,7 @@
                 <!-- Image -->
                 <div class="about-us-img text-center">
                     <figure class="about-single-img" style="margin: 0 auto; max-width: 100%; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 32px rgba(0, 118, 115, 0.12);">
-                        <img alt="Khám bệnh chuyên khoa" loading="lazy" src="/images/banner/kham-benh-cac-chuyen-khoa.png" style="width: 100%; height: auto; display: block; border-radius: 18px;">
+                        <img alt="@Model.CauHinh.TieuDeVeChungToi" loading="lazy" src="@Model.CauHinh.AnhVeChungToi" style="width: 100%; height: auto; display: block; border-radius: 18px;">
                     </figure>
                 </div>
             </div>
@@ -154,25 +148,17 @@
         </div>
 
         <div class="row justify-content-center">
-
-            <div class="col-lg-6 col-md-6 col-12 mb-4">
-                <div class="service-content">
-                    <div class="service-img">
-                        <img src="/images/banner/kham-benh-cac-chuyen-khoa.png" alt="Dịch vụ khám bệnh các chuyên khoa">
-                        <p style="text-align: center;">KHÁM BỆNH CÁC CHUYÊN KHOA</p>
+            @foreach (var dv in Model.DichVus)
+            {
+                <div class="col-lg-6 col-md-6 col-12 mb-4">
+                    <div class="service-content">
+                        <div class="service-img">
+                            <img src="@dv.HinhAnh" alt="@dv.TenDichVu">
+                            <p style="text-align: center;">@dv.TenDichVu.ToUpper()</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 col-12 mb-4">
-                <div class="service-content">
-                    <div class="service-img">
-                        <img class="img-responsive" src="/images/banner/xet-nghiem.png" alt="Dịch vụ xét nghiệm">
-                        <p style="text-align: center;">XÉT NGHIỆM</p>
-                    </div>
-                </div>
-            </div>
-
+            }
         </div>
     </div>
 
@@ -181,11 +167,11 @@
             <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8">
                 <div class="why-heading">                 
 
-                    <h2 class="title" style="font-weight: 800; font-size: 20px; line-height: 1.35; margin-bottom: 8px;">
-                        Tại Sao Bạn Nên Chọn <span class="primary1" style="color: #007673;">MINDLAB</span> <span class="primary2" style="color: #c0392b;">BẾN TRE</span>?
+                    <h2 class="title" style="font-weight: 800; font-size: 20px; line-height: 1.35; margin-bottom: 8px; color: #007673;">
+                        @Model.CauHinh.TieuDeTaiSaoChon
                     </h2>
 
-                    <div class="text-muted" style="font-size: 15px;">Với phương châm "Vì sức khỏe cộng đồng", chúng tôi cam kết sẽ mang lại những trải nghiệm tốt nhất!</div>
+                    <div class="text-muted" style="font-size: 15px;">@Model.CauHinh.MoTaTaiSaoChon</div>
                 </div>
             </div>
 
@@ -197,7 +183,7 @@
                     <div class="text-start">
                         <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.9);">SỐ HOTLINE</div>
                         <div style="font-size: 18px; font-weight: 800; white-space: nowrap;">
-                            <a href="tel:02753812659" style="color: #ffffff !important; text-decoration: none;">0275 3812 659</a> <span style="color: rgba(255,255,255,0.7);">–</span> <a href="tel:0983341224" style="color: #ffffff !important; text-decoration: none;">0983 341 224</a>
+                            <a href="tel:02753812659" style="color: #ffffff !important; text-decoration: none;">@Model.CauHinh.Hotline</a>
                         </div>
                     </div>
                 </div>
@@ -208,10 +194,10 @@
             <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
                 <div class="why-card">
                     <div class="why-img">
-                        <img src="/images/icon/icon-bac-si.png" alt="Bác sĩ chuyên khoa nhiều kinh nghiệm">
+                        <img src="/images/icon/icon-bac-si.png" alt="@Model.CauHinh.LyDo1">
                     </div>
                     <div class="why-des">
-                        <h3>Bác Sĩ Chuyên Khoa <br> Nhiều Kinh Nghiệm</h3>
+                        <h3>@Model.CauHinh.LyDo1</h3>
                     </div>  
                 </div>
             </div>
@@ -219,10 +205,10 @@
             <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
                 <div class="why-card">
                     <div class="why-img">
-                        <img src="/images/icon/dich-vu-chat-luong-an-toan.png" alt="Dịch vụ chất lượng an toàn hiệu quả">
+                        <img src="/images/icon/dich-vu-chat-luong-an-toan.png" alt="@Model.CauHinh.LyDo2">
                     </div>
                     <div class="why-des">
-                        <h3>Dịch Vụ <br> Tốt - An Toàn – Hiệu Quả</h3>
+                        <h3>@Model.CauHinh.LyDo2</h3>
                     </div>
                 </div>
             </div>
@@ -230,10 +216,10 @@
             <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
                 <div class="why-card">
                     <div class="why-img">
-                        <img src="/images/icon/dia-chi-kham-benh-uy-tin-an-toan.png" alt="Địa chỉ khám bệnh uy tín">
+                        <img src="/images/icon/dia-chi-kham-benh-uy-tin-an-toan.png" alt="@Model.CauHinh.LyDo3">
                     </div>
                     <div class="why-des">
-                        <h3>Địa Chỉ Khám Chữa Bệnh <br> Uy Tín, Tin Cậy</h3>
+                        <h3>@Model.CauHinh.LyDo3</h3>
                     </div>
                 </div>
             </div>
@@ -241,10 +227,10 @@
             <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
                 <div class="why-card">
                     <div class="why-img">
-                        <img src="/images/icon/luon-tao-dieu-kien-va-chi-phi-hop-li.png" alt="Luôn tạo điều kiện, chi phí hợp lí">
+                        <img src="/images/icon/luon-tao-dieu-kien-va-chi-phi-hop-li.png" alt="@Model.CauHinh.LyDo4">
                     </div>
                     <div class="why-des">
-                        <h3>Luôn Tạo Điều Kiện Và <br> Mức Chi Phí Hợp Lý</h3>
+                        <h3>@Model.CauHinh.LyDo4</h3>
                     </div>
                 </div>
             </div>
@@ -259,46 +245,19 @@
                 <h2 class="title fw-bold" style="color: #004d40;">Các Chuyên Khoa</h2>
             </div>
             <ul class="row d-flex justify-content-center">
-                <li class="col-lg-3 col-md-6 col-sm-6 mb-4">
-                    <article class="specialty-item">
-                        <a href="/chuyen-khoa">
-                            <figure>
-                                <img src="/images/icon/icon-khoa-noi-tong-quat.png" alt="Khoa Nội tổng quát" class="img-fluid">
-                            </figure>
-                            <h3 class="one-line">Nội Tổng Quát</h3>
-                        </a>
-                    </article>
-                </li>
-                <li class="col-lg-3 col-md-6 col-sm-6 mb-4">
-                    <article class="specialty-item">
-                        <a href="/chuyen-khoa">
-                            <figure>
-                                <img src="/images/icon/icon-khoa-ngoai.png" alt="Ngoại khoa" class="img-fluid">
-                            </figure>
-                            <h3>Ngoại Khoa</h3>
-                        </a>
-                    </article>
-                </li>
-                <li class="col-lg-3 col-md-6 col-sm-6 mb-4">
-                    <article class="specialty-item">
-                        <a href="/chuyen-khoa">
-                            <figure>
-                                <img src="/images/icon/icon-ong-nghiem1.png" alt="Nhà thuốc GPP" class="img-fluid">
-                            </figure>
-                            <h3>Nhà Thuốc GPP</h3>
-                        </a>
-                    </article>
-                </li>
-                <li class="col-lg-3 col-md-6 col-sm-6 mb-4">
-                    <article class="specialty-item">
-                        <a href="/chuyen-khoa">
-                            <figure>
-                                <img src="/images/icon/icon-xet-nghiem.png" alt="Xét nghiệm" class="img-fluid">
-                            </figure>
-                            <h3>Xét Nghiệm</h3>
-                        </a>
-                    </article>
-                </li>
+                @foreach (var ck in Model.ChuyenKhoas)
+                {
+                    <li class="col-lg-3 col-md-6 col-sm-6 mb-4">
+                        <article class="specialty-item">
+                            <a href="/chuyen-khoa">
+                                <figure>
+                                    <img src="@ck.HinhAnh" alt="@ck.TenChuyenKhoa" class="img-fluid">
+                                </figure>
+                                <h3 class="one-line">@ck.TenChuyenKhoa</h3>
+                            </a>
+                        </article>
+                    </li>
+                }
             </ul>
         </div>
     </section>
@@ -306,253 +265,74 @@
     <section id="bac-si" class="py-5">
         <div class="container">
             <div class="service-heading d-flex flex-column align-items-center text-center mb-4">
-                <h2 class="title fw-bold" style="color: #004d40;">Đội Ngũ Bác Sĩ & Nhân Viên Y Tế</h2>
+                <h2 class="title fw-bold" style="color: #004d40;">Đội Ngũ Bác Sĩ &amp; Nhân Viên Y Tế</h2>
             </div>
 
             <div class="row gx-4 gy-3">
-
-                <div class="col-md-6 col-sm-12 mb-3">
-                    <div class="row doctor-card g-0 h-100 shadow-sm" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7;">
-                        <div class="col-4 d-flex align-items-center justify-content-center" style="background: #f8fafc; padding: 12px;">
-                            <img src="/images/doctor/doctor-default.png" alt="Bác sĩ. CKI Trần Thị Thanh" class="img-fluid" style="max-height: 140px; border-radius: 8px;">
-                        </div>
-                        <div class="col-8 p-3 d-flex flex-column justify-content-center">
-                            <h3 class="doctor-name fw-bold mb-1" style="color: #0d8a43; font-size: 1.15rem;">Trần Thị Thanh</h3>
-                            <span class="badge mb-2 align-self-start" style="background: #e8f5e9; color: #1b5e20; font-size: 0.85rem; font-weight: 600; padding: 5px 10px;">Bác sĩ. CKI</span>
-                            <div class="d-flex align-items-center mb-1">
-                                <img src="/images/icon/icon-3.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 fw-semibold text-secondary" style="font-size: 0.9rem;">Khoa/Phòng: <span class="text-dark">Nội tổng hợp</span></p>
+                @foreach (var bs in Model.BacSis)
+                {
+                    <div class="col-md-6 col-sm-12 mb-3">
+                        <div class="row doctor-card g-0 h-100 shadow-sm" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7;">
+                            <div class="col-4 d-flex align-items-center justify-content-center" style="background: #f8fafc; padding: 12px;">
+                                <img src="@bs.HinhAnh" alt="@bs.ChucDanh @bs.HoTen" class="img-fluid" style="max-height: 140px; border-radius: 8px;">
                             </div>
-                            <div class="d-flex align-items-center">
-                                <img src="/images/icon/icon-2.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 text-muted" style="font-size: 0.85rem;">CCHN: <span class="fw-medium">000240/BTR-CCHN</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-sm-12 mb-3">
-                    <div class="row doctor-card g-0 h-100 shadow-sm" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7;">
-                        <div class="col-4 d-flex align-items-center justify-content-center" style="background: #f8fafc; padding: 12px;">
-                            <img src="/images/doctor/doctor-default.png" alt="Bác sĩ. CKI Trần Thị Mỹ Nhơn" class="img-fluid" style="max-height: 140px; border-radius: 8px;">
-                        </div>
-                        <div class="col-8 p-3 d-flex flex-column justify-content-center">
-                            <h3 class="doctor-name fw-bold mb-1" style="color: #0d8a43; font-size: 1.15rem;">Trần Thị Mỹ Nhơn</h3>
-                            <span class="badge mb-2 align-self-start" style="background: #e8f5e9; color: #1b5e20; font-size: 0.85rem; font-weight: 600; padding: 5px 10px;">Bác sĩ. CKI</span>
-                            <div class="d-flex align-items-center mb-1">
-                                <img src="/images/icon/icon-3.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 fw-semibold text-secondary" style="font-size: 0.9rem;">Khoa/Phòng: <span class="text-dark">Nội tổng hợp</span></p>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <img src="/images/icon/icon-2.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 text-muted" style="font-size: 0.85rem;">CCHN: <span class="fw-medium"><em class="text-warning-emphasis">Đang cập nhật</em></span></p>
+                            <div class="col-8 p-3 d-flex flex-column justify-content-center">
+                                <h3 class="doctor-name fw-bold mb-1" style="color: #0d8a43; font-size: 1.15rem;">@bs.HoTen</h3>
+                                <span class="badge mb-2 align-self-start" style="background: #e8f5e9; color: #1b5e20; font-size: 0.85rem; font-weight: 600; padding: 5px 10px;">@bs.ChucDanh</span>
+                                <div class="d-flex align-items-center mb-1">
+                                    <img src="/images/icon/icon-3.png" style="width: 18px; height: 18px;" alt="Khoa phòng" />
+                                    <p class="m-0 ms-2 fw-semibold text-secondary" style="font-size: 0.9rem;">Khoa/Phòng: <span class="text-dark">@bs.KhoaPhong</span></p>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <img src="/images/icon/icon-2.png" style="width: 18px; height: 18px;" alt="CCHN" />
+                                    <p class="m-0 ms-2 text-muted" style="font-size: 0.85rem;">
+                                        CCHN:
+                                        @if (!string.IsNullOrWhiteSpace(bs.SoCCHN))
+                                        {
+                                            <span class="fw-medium">@bs.SoCCHN</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="fw-medium"><em class="text-warning-emphasis">Đang cập nhật</em></span>
+                                        }
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <div class="col-md-6 col-sm-12 mb-3">
-                    <div class="row doctor-card g-0 h-100 shadow-sm" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7;">
-                        <div class="col-4 d-flex align-items-center justify-content-center" style="background: #f8fafc; padding: 12px;">
-                            <img src="/images/doctor/doctor-default.png" alt="Y sĩ đa khoa Nguyễn Anh Thư" class="img-fluid" style="max-height: 140px; border-radius: 8px;">
-                        </div>
-                        <div class="col-8 p-3 d-flex flex-column justify-content-center">
-                            <h3 class="doctor-name fw-bold mb-1" style="color: #0d8a43; font-size: 1.15rem;">Nguyễn Anh Thư</h3>
-                            <span class="badge mb-2 align-self-start" style="background: #e8f5e9; color: #1b5e20; font-size: 0.85rem; font-weight: 600; padding: 5px 10px;">Y sĩ đa khoa</span>
-                            <div class="d-flex align-items-center mb-1">
-                                <img src="/images/icon/icon-3.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 fw-semibold text-secondary" style="font-size: 0.9rem;">Khoa/Phòng: <span class="text-dark">Nội tổng hợp</span></p>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <img src="/images/icon/icon-2.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 text-muted" style="font-size: 0.85rem;">CCHN: <span class="fw-medium"><em class="text-warning-emphasis">Đang cập nhật</em></span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-sm-12 mb-3">
-                    <div class="row doctor-card g-0 h-100 shadow-sm" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7;">
-                        <div class="col-4 d-flex align-items-center justify-content-center" style="background: #f8fafc; padding: 12px;">
-                            <img src="/images/doctor/doctor-default.png" alt="Y sĩ đa khoa Nguyễn Thị Phượng Hằng" class="img-fluid" style="max-height: 140px; border-radius: 8px;">
-                        </div>
-                        <div class="col-8 p-3 d-flex flex-column justify-content-center">
-                            <h3 class="doctor-name fw-bold mb-1" style="color: #0d8a43; font-size: 1.15rem;">Nguyễn Thị Phượng Hằng</h3>
-                            <span class="badge mb-2 align-self-start" style="background: #e8f5e9; color: #1b5e20; font-size: 0.85rem; font-weight: 600; padding: 5px 10px;">Y sĩ đa khoa</span>
-                            <div class="d-flex align-items-center mb-1">
-                                <img src="/images/icon/icon-3.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 fw-semibold text-secondary" style="font-size: 0.9rem;">Khoa/Phòng: <span class="text-dark">Nội tổng hợp</span></p>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <img src="/images/icon/icon-2.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 text-muted" style="font-size: 0.85rem;">CCHN: <span class="fw-medium"><em class="text-warning-emphasis">Đang cập nhật</em></span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-sm-12 mb-3">
-                    <div class="row doctor-card g-0 h-100 shadow-sm" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7;">
-                        <div class="col-4 d-flex align-items-center justify-content-center" style="background: #f8fafc; padding: 12px;">
-                            <img src="/images/doctor/doctor-default.png" alt="Điều dưỡng Trung học Phạm Ngọc Hân" class="img-fluid" style="max-height: 140px; border-radius: 8px;">
-                        </div>
-                        <div class="col-8 p-3 d-flex flex-column justify-content-center">
-                            <h3 class="doctor-name fw-bold mb-1" style="color: #0d8a43; font-size: 1.15rem;">Phạm Ngọc Hân</h3>
-                            <span class="badge mb-2 align-self-start" style="background: #e8f5e9; color: #1b5e20; font-size: 0.85rem; font-weight: 600; padding: 5px 10px;">Điều dưỡng Trung học</span>
-                            <div class="d-flex align-items-center mb-1">
-                                <img src="/images/icon/icon-3.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 fw-semibold text-secondary" style="font-size: 0.9rem;">Khoa/Phòng: <span class="text-dark">Nội tổng hợp</span></p>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <img src="/images/icon/icon-2.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 text-muted" style="font-size: 0.85rem;">CCHN: <span class="fw-medium"><em class="text-warning-emphasis">Đang cập nhật</em></span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-sm-12 mb-3">
-                    <div class="row doctor-card g-0 h-100 shadow-sm" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7;">
-                        <div class="col-4 d-flex align-items-center justify-content-center" style="background: #f8fafc; padding: 12px;">
-                            <img src="/images/doctor/doctor-default.png" alt="Thạc sĩ. Cử nhân Hà Thị Phương Châu" class="img-fluid" style="max-height: 140px; border-radius: 8px;">
-                        </div>
-                        <div class="col-8 p-3 d-flex flex-column justify-content-center">
-                            <h3 class="doctor-name fw-bold mb-1" style="color: #0d8a43; font-size: 1.15rem;">Hà Thị Phương Châu</h3>
-                            <span class="badge mb-2 align-self-start" style="background: #e8f5e9; color: #1b5e20; font-size: 0.85rem; font-weight: 600; padding: 5px 10px;">Thạc sĩ. Cử nhân</span>
-                            <div class="d-flex align-items-center mb-1">
-                                <img src="/images/icon/icon-3.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 fw-semibold text-secondary" style="font-size: 0.9rem;">Khoa/Phòng: <span class="text-dark">Xét Nghiệm</span></p>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <img src="/images/icon/icon-2.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 text-muted" style="font-size: 0.85rem;">CCHN: <span class="fw-medium">000644/BTRE-CCHN</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-sm-12 mb-3">
-                    <div class="row doctor-card g-0 h-100 shadow-sm" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7;">
-                        <div class="col-4 d-flex align-items-center justify-content-center" style="background: #f8fafc; padding: 12px;">
-                            <img src="/images/doctor/doctor-default.png" alt="Cử nhân Đại học Phạm Ngọc Hân" class="img-fluid" style="max-height: 140px; border-radius: 8px;">
-                        </div>
-                        <div class="col-8 p-3 d-flex flex-column justify-content-center">
-                            <h3 class="doctor-name fw-bold mb-1" style="color: #0d8a43; font-size: 1.15rem;">Phạm Ngọc Hân</h3>
-                            <span class="badge mb-2 align-self-start" style="background: #e8f5e9; color: #1b5e20; font-size: 0.85rem; font-weight: 600; padding: 5px 10px;">Cử nhân Đại học</span>
-                            <div class="d-flex align-items-center mb-1">
-                                <img src="/images/icon/icon-3.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 fw-semibold text-secondary" style="font-size: 0.9rem;">Khoa/Phòng: <span class="text-dark">Xét Nghiệm</span></p>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <img src="/images/icon/icon-2.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 text-muted" style="font-size: 0.85rem;">CCHN: <span class="fw-medium">0005555/BTR-CCHN</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-sm-12 mb-3">
-                    <div class="row doctor-card g-0 h-100 shadow-sm" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7;">
-                        <div class="col-4 d-flex align-items-center justify-content-center" style="background: #f8fafc; padding: 12px;">
-                            <img src="/images/doctor/doctor-default1.png" alt="Cử nhân Đại học Lý Thành Minh Hiếu" class="img-fluid" style="max-height: 140px; border-radius: 8px;">
-                        </div>
-                        <div class="col-8 p-3 d-flex flex-column justify-content-center">
-                            <h3 class="doctor-name fw-bold mb-1" style="color: #0d8a43; font-size: 1.15rem;">Lý Thành Minh Hiếu</h3>
-                            <span class="badge mb-2 align-self-start" style="background: #e8f5e9; color: #1b5e20; font-size: 0.85rem; font-weight: 600; padding: 5px 10px;">Cử nhân Đại học</span>
-                            <div class="d-flex align-items-center mb-1">
-                                <img src="/images/icon/icon-3.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 fw-semibold text-secondary" style="font-size: 0.9rem;">Khoa/Phòng: <span class="text-dark">Xét Nghiệm</span></p>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <img src="/images/icon/icon-2.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 text-muted" style="font-size: 0.85rem;">CCHN: <span class="fw-medium"><em class="text-warning-emphasis">Đang cập nhật</em></span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-sm-12 mb-3">
-                    <div class="row doctor-card g-0 h-100 shadow-sm" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7;">
-                        <div class="col-4 d-flex align-items-center justify-content-center" style="background: #f8fafc; padding: 12px;">
-                            <img src="/images/doctor/doctor-default.png" alt="Cử nhân cao đẳng Nguyễn Thị Kiều Loan" class="img-fluid" style="max-height: 140px; border-radius: 8px;">
-                        </div>
-                        <div class="col-8 p-3 d-flex flex-column justify-content-center">
-                            <h3 class="doctor-name fw-bold mb-1" style="color: #0d8a43; font-size: 1.15rem;">Nguyễn Thị Kiều Loan</h3>
-                            <span class="badge mb-2 align-self-start" style="background: #e8f5e9; color: #1b5e20; font-size: 0.85rem; font-weight: 600; padding: 5px 10px;">Cử nhân cao đẳng</span>
-                            <div class="d-flex align-items-center mb-1">
-                                <img src="/images/icon/icon-3.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 fw-semibold text-secondary" style="font-size: 0.9rem;">Khoa/Phòng: <span class="text-dark">Xét Nghiệm</span></p>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <img src="/images/icon/icon-2.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 text-muted" style="font-size: 0.85rem;">CCHN: <span class="fw-medium">002476/VL-GPN</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-sm-12 mb-3">
-                    <div class="row doctor-card g-0 h-100 shadow-sm" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7;">
-                        <div class="col-4 d-flex align-items-center justify-content-center" style="background: #f8fafc; padding: 12px;">
-                            <img src="/images/doctor/doctor-default.png" alt="Dược sĩ Đại học Cao Thị Mỹ Diệu" class="img-fluid" style="max-height: 140px; border-radius: 8px;">
-                        </div>
-                        <div class="col-8 p-3 d-flex flex-column justify-content-center">
-                            <h3 class="doctor-name fw-bold mb-1" style="color: #0d8a43; font-size: 1.15rem;">Cao Thị Mỹ Diệu</h3>
-                            <span class="badge mb-2 align-self-start" style="background: #e8f5e9; color: #1b5e20; font-size: 0.85rem; font-weight: 600; padding: 5px 10px;">Dược sĩ Đại học</span>
-                            <div class="d-flex align-items-center mb-1">
-                                <img src="/images/icon/icon-3.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 fw-semibold text-secondary" style="font-size: 0.9rem;">Khoa/Phòng: <span class="text-dark">Nhà thuốc</span></p>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <img src="/images/icon/icon-2.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 text-muted" style="font-size: 0.85rem;">CCHN: <span class="fw-medium">59313/BTR-CCHND</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-sm-12 mb-3">
-                    <div class="row doctor-card g-0 h-100 shadow-sm" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7;">
-                        <div class="col-4 d-flex align-items-center justify-content-center" style="background: #f8fafc; padding: 12px;">
-                            <img src="/images/doctor/doctor-default.png" alt="Dược sĩ Cao đẳng Nguyễn Thị Phượng Hằng" class="img-fluid" style="max-height: 140px; border-radius: 8px;">
-                        </div>
-                        <div class="col-8 p-3 d-flex flex-column justify-content-center">
-                            <h3 class="doctor-name fw-bold mb-1" style="color: #0d8a43; font-size: 1.15rem;">Nguyễn Thị Phượng Hằng</h3>
-                            <span class="badge mb-2 align-self-start" style="background: #e8f5e9; color: #1b5e20; font-size: 0.85rem; font-weight: 600; padding: 5px 10px;">Dược sĩ Cao đẳng</span>
-                            <div class="d-flex align-items-center mb-1">
-                                <img src="/images/icon/icon-3.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 fw-semibold text-secondary" style="font-size: 0.9rem;">Khoa/Phòng: <span class="text-dark">Nhà thuốc</span></p>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <img src="/images/icon/icon-2.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 text-muted" style="font-size: 0.85rem;">CCHN: <span class="fw-medium">19519/CCHN-D-SYT-BTR</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-sm-12 mb-3">
-                    <div class="row doctor-card g-0 h-100 shadow-sm" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7;">
-                        <div class="col-4 d-flex align-items-center justify-content-center" style="background: #f8fafc; padding: 12px;">
-                            <img src="/images/doctor/doctor-default.png" alt="Dược sĩ Cao đẳng Huỳnh Triệu Vy" class="img-fluid" style="max-height: 140px; border-radius: 8px;">
-                        </div>
-                        <div class="col-8 p-3 d-flex flex-column justify-content-center">
-                            <h3 class="doctor-name fw-bold mb-1" style="color: #0d8a43; font-size: 1.15rem;">Huỳnh Triệu Vy</h3>
-                            <span class="badge mb-2 align-self-start" style="background: #e8f5e9; color: #1b5e20; font-size: 0.85rem; font-weight: 600; padding: 5px 10px;">Dược sĩ Cao đẳng</span>
-                            <div class="d-flex align-items-center mb-1">
-                                <img src="/images/icon/icon-3.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 fw-semibold text-secondary" style="font-size: 0.9rem;">Khoa/Phòng: <span class="text-dark">Nhà thuốc</span></p>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <img src="/images/icon/icon-2.png" style="width: 18px; height: 18px;" />
-                                <p class="m-0 ms-2 text-muted" style="font-size: 0.85rem;">CCHN: <span class="fw-medium"><em class="text-warning-emphasis">Đang cập nhật</em></span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                }
             </div>
         </div>
     </section>
+
+    @if (Model.TinTucs.Any())
+    {
+        <section class="container py-5">
+            <div class="service-heading d-flex flex-column align-items-center text-center mb-4">
+                <h2 class="title fw-bold" style="color: #004d40;">Tin Tức Y Khoa Mới Nhất</h2>
+            </div>
+            <div class="row g-4">
+                @foreach (var post in Model.TinTucs)
+                {
+                    <div class="col-md-4">
+                        <article class="card h-100 border-0 shadow-sm" style="border-radius: 14px; overflow: hidden;">
+                            <a href="/chi-tiet-tin-tuc/@post.Slug">
+                                <img src="@post.HinhAnh" alt="@post.TieuDe" class="card-img-top" style="height: 190px; object-fit: cover;">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <span class="badge align-self-start mb-2" style="background: #e6f4f3; color: #007673;">@post.DanhMuc</span>
+                                <h3 class="h6 fw-bold mb-2">
+                                    <a href="/chi-tiet-tin-tuc/@post.Slug" class="text-decoration-none text-dark">@post.TieuDe</a>
+                                </h3>
+                                <p class="text-muted small flex-grow-1 mb-2">@post.TomTat</p>
+                                <a href="/chi-tiet-tin-tuc/@post.Slug" class="small fw-semibold text-decoration-none" style="color: #007673;">Đọc thêm &rarr;</a>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        </section>
+    }
 
     <section class="device-gallery container py-5">
         <div class="service-heading d-flex flex-column align-items-center text-center mb-4">
@@ -561,28 +341,27 @@
 
         <div class="row">
             <div class="col-4">
-                <a href="/images/thietbi/may-xet-nghiem-huyet-hoc.jpg" data-fancybox="gallery" data-caption="Máy xét nghiệm huyết học">
-                    <img src="/images/thietbi/may-xet-nghiem-huyet-hoc.jpg" alt="Máy xét nghiệm huyết học" class="img-fluid">
+                <a href="@Model.CauHinh.ThietBi1Anh" data-fancybox="gallery" data-caption="@Model.CauHinh.ThietBi1Ten">
+                    <img src="@Model.CauHinh.ThietBi1Anh" alt="@Model.CauHinh.ThietBi1Ten" class="img-fluid">
                 </a>
             </div>
             <div class="col-4">
-                <a href="/images/thietbi/may-xet-nghiem-sinh-hoa.jpg" data-fancybox="gallery" data-caption="Máy xét nghiệm sinh hóa">
-                    <img src="/images/thietbi/may-xet-nghiem-sinh-hoa.jpg" alt="Máy xét nghiệm sinh hóa" class="img-fluid">
+                <a href="@Model.CauHinh.ThietBi2Anh" data-fancybox="gallery" data-caption="@Model.CauHinh.ThietBi2Ten">
+                    <img src="@Model.CauHinh.ThietBi2Anh" alt="@Model.CauHinh.ThietBi2Ten" class="img-fluid">
                 </a>
             </div>
             <div class="col-4">
                 <div class="mb-2">
-                    <a href="/images/thietbi/phong-xet-nghiem.jpg" data-fancybox="gallery" data-caption="Phòng xét nghiệm">
-                        <img src="/images/thietbi/phong-xet-nghiem.jpg" alt="Phòng xét nghiệm" class="img-fluid">
+                    <a href="@Model.CauHinh.ThietBi3Anh" data-fancybox="gallery" data-caption="@Model.CauHinh.ThietBi3Ten">
+                        <img src="@Model.CauHinh.ThietBi3Anh" alt="@Model.CauHinh.ThietBi3Ten" class="img-fluid">
                     </a>
                 </div>
                 <div class="mb-2">
-                    <a href="/images/thietbi/may-xet-nghiem-mien-dich.jpg" data-fancybox="gallery" data-caption="Máy xét nghiệmn miễn dịch">
-                        <img src="/images/thietbi/may-xet-nghiem-mien-dich.jpg" alt="Máy xét nghiệm miễn dịch" class="img-fluid">
+                    <a href="@Model.CauHinh.ThietBi4Anh" data-fancybox="gallery" data-caption="@Model.CauHinh.ThietBi4Ten">
+                        <img src="@Model.CauHinh.ThietBi4Anh" alt="@Model.CauHinh.ThietBi4Ten" class="img-fluid">
                     </a>
                 </div>
             </div>
-            
         </div>
 
     </section>

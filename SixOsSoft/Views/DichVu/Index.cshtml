@@ -1,56 +1,62 @@
+@model List<DichVu>
 @{
     ViewData["Title"] = "Dịch Vụ - Cơ Sở MINDLAB BẾN TRE";
 }
 
 <section class="breadcrumb-nav">
-        <div class="container">
-            <div class="d-flex justify-content-between align-items-end">
-                <div class="p-banner-left">
-
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb m-0" itemscope itemtype="https://schema.org/BreadcrumbList">
-                            <!-- Trang chủ -->
-                            <li class="breadcrumb-item py-2" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                                <a href="/" itemprop="item">
-                                    <span style="color: #6c757d" itemprop="name">Trang chủ</span>
-                                </a>
-                                <meta itemprop="position" content="1" />
-                            </li>
-                            <!-- Đối tác -->
-                            <li class="breadcrumb-item active p-2" aria-current="page" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                                <strong style="color: #6c757d;" class="text-contact fw-bold" itemprop="name">Dịch vụ</strong>
-                                <meta itemprop="position" content="2" />
-                            </li>
-                        </ol>
-                    </nav>
-                </div>
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end">
+            <div class="p-banner-left">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb m-0" itemscope itemtype="https://schema.org/BreadcrumbList">
+                        <li class="breadcrumb-item py-2" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                            <a href="/" itemprop="item">
+                                <span style="color: #6c757d" itemprop="name">Trang chủ</span>
+                            </a>
+                            <meta itemprop="position" content="1" />
+                        </li>
+                        <li class="breadcrumb-item active p-2" aria-current="page" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                            <strong style="color: #6c757d;" class="text-contact fw-bold" itemprop="name">Dịch vụ</strong>
+                            <meta itemprop="position" content="2" />
+                        </li>
+                    </ol>
+                </nav>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section class="pb-5">
-        <div class="heading">
-            <h1>DỊCH VỤ</h1>
-        </div>
+<section class="pb-5">
+    <div class="heading">
+        <h1>DỊCH VỤ</h1>
+    </div>
 
+    @if (Model != null && Model.Any())
+    {
         <div class="feature-container" style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
-            <article class="feature-box" style="flex: 0 0 320px; max-width: 360px;">
-                <header class="icon-title">
-                    <div class="icon">
-                        <img src="/images/icon/icon-ong-nghe.png" alt="Khám bệnh các chuyên khoa" />
-                    </div>
-                    <h3>Khám bệnh các chuyên khoa</h3>
-                </header>
-            </article>
-
-            <article class="feature-box" style="flex: 0 0 320px; max-width: 360px;">
-                <header class="icon-title">
-                    <div class="icon">
-                        <img src="/images/icon/icon-xet-nghiem1.png" alt="Xét nghiệm" />
-                    </div>
-                    <h3>Xét nghiệm</h3>
-                </header>
-            </article>
+            @foreach (var dv in Model)
+            {
+                <article class="feature-box" style="flex: 0 0 320px; max-width: 360px;">
+                    <header class="icon-title">
+                        <div class="icon">
+                            <img src="@dv.IconAnh" alt="@dv.TenDichVu" />
+                        </div>
+                        <h3>@dv.TenDichVu</h3>
+                    </header>
+                    @if (!string.IsNullOrWhiteSpace(dv.MoTa))
+                    {
+                        <p class="text-muted small mt-3 mb-1 px-2">@dv.MoTa</p>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(dv.GiaThamKhao))
+                    {
+                        <p class="fw-semibold small mb-0 px-2" style="color: #007673;">@dv.GiaThamKhao</p>
+                    }
+                </article>
+            }
         </div>
-
-    </section>
+    }
+    else
+    {
+        <p class="text-center text-muted py-4">Chưa có dữ liệu dịch vụ.</p>
+    }
+</section>

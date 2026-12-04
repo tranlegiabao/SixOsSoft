@@ -1,0 +1,109 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Tổng quan";
+    ViewData["AdminMenu"] = "Dashboard";
+    var recentLienHes = ViewBag.RecentLienHe as List<LienHe> ?? new List<LienHe>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1" style="color: #004d40;">Bảng Điều Khiển Quản Trị</h2>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/admin/trang-chu" class="btn btn-outline-success btn-sm">Sửa Trang chủ</a>
+        <a href="/admin/gioi-thieu" class="btn btn-outline-success btn-sm">Sửa Giới thiệu</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4 col-lg-2">
+        <div class="card p-3 text-center">
+            <div class="text-muted small">Bác sĩ &amp; Nhân sự</div>
+            <div class="fs-2 fw-bold text-success">@ViewBag.CountBacSi</div>
+            <a href="/admin/bac-si" class="small text-decoration-none">Quản lý &rarr;</a>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card p-3 text-center">
+            <div class="text-muted small">Chuyên khoa</div>
+            <div class="fs-2 fw-bold text-primary">@ViewBag.CountChuyenKhoa</div>
+            <a href="/admin/chuyen-khoa" class="small text-decoration-none">Quản lý &rarr;</a>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card p-3 text-center">
+            <div class="text-muted small">Dịch vụ</div>
+            <div class="fs-2 fw-bold text-info">@ViewBag.CountDichVu</div>
+            <a href="/admin/dich-vu" class="small text-decoration-none">Quản lý &rarr;</a>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card p-3 text-center">
+            <div class="text-muted small">Bài viết tin tức</div>
+            <div class="fs-2 fw-bold text-warning">@ViewBag.CountTinTuc</div>
+            <a href="/admin/tin-tuc" class="small text-decoration-none">Quản lý &rarr;</a>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card p-3 text-center">
+            <div class="text-muted small">Liên hệ chờ xử lý</div>
+            <div class="fs-2 fw-bold text-danger">@ViewBag.CountLienHeChuaXuLy</div>
+            <a href="/admin/lien-he" class="small text-decoration-none">Xem ngay &rarr;</a>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card p-3 text-center">
+            <div class="text-muted small">Email bản tin</div>
+            <div class="fs-2 fw-bold text-secondary">@ViewBag.CountBanTin</div>
+            <a href="/admin/lien-he" class="small text-decoration-none">Danh sách &rarr;</a>
+        </div>
+    </div>
+</div>
+
+<div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Liên hệ mới nhất từ khách hàng</h5>
+        <a href="/admin/lien-he" class="btn btn-sm btn-outline-success">Xem tất cả</a>
+    </div>
+    @if (recentLienHes.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Họ tên</th>
+                        <th>Số điện thoại</th>
+                        <th>Nội dung</th>
+                        <th>Ngày gửi</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in recentLienHes)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.HoTen</td>
+                            <td>@item.SoDienThoai</td>
+                            <td>@item.NoiDung</td>
+                            <td class="small text-muted">@item.NgayGui.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                @if (item.DaXuLy)
+                                {
+                                    <span class="badge bg-success">Đã xử lý</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">Chờ xử lý</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted mb-0">Chưa có liên hệ nào được gửi từ website.</p>
+    }
+</div>
